@@ -28,3 +28,18 @@ https://www.concretepage.com/freemarker/freemarker-configuration-with-classtempl
 
 		  return out.toString();
 		}
+
+        <maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+		<dependency>
+		    <groupId>com.oracle</groupId>
+		    <artifactId>ojdbc</artifactId>
+		    <version>14</version>
+		    <scope>system</scope>
+		    <systemPath>${basedir}/src/main/resources/lib/ojdbc14-10.2.0.2.jar</systemPath>
+		</dependency>
+
+					<!--ローカルJarをクラスパスに追加 -->
+						<manifestEntries>
+							<Class-Path>lib/ojdbc14</Class-Path>
+						</manifestEntries>
