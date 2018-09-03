@@ -29,17 +29,46 @@ https://www.concretepage.com/freemarker/freemarker-configuration-with-classtempl
 		  return out.toString();
 		}
 
-        <maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
-		<dependency>
-		    <groupId>com.oracle</groupId>
-		    <artifactId>ojdbc</artifactId>
-		    <version>14</version>
-		    <scope>system</scope>
-		    <systemPath>${basedir}/src/main/resources/lib/ojdbc14-10.2.0.2.jar</systemPath>
-		</dependency>
 
-					<!--ローカルJarをクラスパスに追加 -->
-						<manifestEntries>
-							<Class-Path>lib/ojdbc14</Class-Path>
-						</manifestEntries>
+			List<OrderInfoHeadDto> fileList = new ArrayList<OrderInfoHeadDto>();
+			List<OrderInfoDetailDto> detailList = null;
+			OrderInfoHeadDto file = null;
+
+			Map<String, Object> map = new HashMap<>();
+			map.put("pmName", "NaMo");
+			map.put("country", "India");
+
+			// ファイルの明細情報を作成
+			detailList = new ArrayList<OrderInfoDetailDto>();
+			detailList.add(new OrderInfoDetailDto(1,"1","1","1"));
+			detailList.add(new OrderInfoDetailDto(1,"2","2","2"));
+			detailList.add(new OrderInfoDetailDto(1,"3","3","3"));;
+
+			// ファイル情報を作成
+			file  = new OrderInfoHeadDto(1,"filename1",1,1,1);
+			file.setDetailList(detailList);
+			// ファイルリストに追加
+			fileList.add(file);
+
+
+			detailList = new ArrayList<OrderInfoDetailDto>();
+			detailList.add(new OrderInfoDetailDto(1,"4","4","4"));
+			detailList.add(new OrderInfoDetailDto(1,"5","5","5"));
+			file  = new OrderInfoHeadDto(1,"filename1",1,1,1);
+			file.setDetailList(detailList);
+			fileList.add(file);
+
+			map.put("fileList", fileList);
+
+			System.out.println(getTemplate("template", map));
+
+
+<#list fileList as file>
+ファイル名：${file.fileName}(receivedFileID: ${file.fileName})
+処理件数：${file.dataCount} 成功件数：${file.procCount}
+---------------------------------------------------------------------------------------
+<#list file.detailList as detail>
+ ${detail_index+1} 行目  orderNO: ${detail.orderNO} itemCode:${detail.itemCode}
+</#list>
+
+</#list>
