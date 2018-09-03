@@ -63,12 +63,13 @@ https://www.concretepage.com/freemarker/freemarker-configuration-with-classtempl
 			System.out.println(getTemplate("template", map));
 
 
+ああああああああああ<#if fileList ??>SIZE:${fileList?size}</#if>
 <#list fileList as file>
 ファイル名：${file.fileName}(receivedFileID: ${file.fileName})
 処理件数：${file.dataCount} 成功件数：${file.procCount}
 ---------------------------------------------------------------------------------------
 <#list file.detailList as detail>
- ${detail_index+1} 行目  orderNO: ${detail.orderNO} itemCode:${detail.itemCode}
+ ${detail?index+1} 行目  orderNO: ${detail.orderNO} itemCode:${detail.itemCode}
 </#list>
 
 </#list>
