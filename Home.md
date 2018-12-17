@@ -87,3 +87,130 @@ M_ETC（M_CODEから名称取得時に参照）
 ⑤ファイル名
 出力されるExcelファイルの名称はどのようにしますか？
 『入力データチェックリスト出力_“出力日時(YYYYMMDDhh24miss)”.xlsx』
+
+    /**
+     * Excel出力
+     * @param form
+     */
+    public void outputExcel(K040Form form){
+
+
+        /** 検索条件 */
+        Map<String, Object> param = new HashMap<String, Object>();
+
+        // 入力日
+        param.put("inputDateFrom", LibStringUtil.getDatetoString(LibStringUtil.getDateWa(form.inputDateFrom), "yyyy/MM/dd"));
+
+        // TODO 入力者ID
+        param.put("userID", "('1','2')");
+
+        // データ入力日
+        if (!"".equals(form.inputDateFrom)) {
+        } else {
+        }
+
+        // ダイアログ出力ファイル名取得
+        String dispFileName = "test.xlsx";
+
+        // Excelの現在列
+        int	cellIdx = 12;
+
+
+    	try {
+
+            LibEnv env = new LibEnv();
+            // Excelテンプレートパスの取得
+            String strExcelDirPath = env.getExcelPath();
+            // EXCELテンプレートファイル読み込み
+            LibXSSFWorkbook libWorkbook = new LibXSSFWorkbook();
+            // Excelワークブック取得
+            XSSFWorkbook workbook = libWorkbook.openXSSFWorkbook(strExcelDirPath + "/K040.xlsx");
+
+
+            // 出力リスト
+            List<String> outputlist = Arrays.asList(form.outputItems);
+
+            // 健康検診を出力した場合
+            if(outputlist.contains("1")){
+
+                // データリスト取得(健診)
+            	List<K040KenshinListItem> k040KenshinList = jdbcManager.selectBySqlFile(K040KenshinListItem.class
+                                                          , "data/h020Kenshin.sql"
+                                                          , param
+                                                          ).getResultList();
+
+                // シートを取得
+                XSSFSheet sheet = workbook.getSheet("SHEET_NAME_KENSHIN");
+                // 出力開始行
+                int rowIdx = START_ROW_IDX_KENSHIN;
+                // 出力開始列
+                int colIdx = START_COL_IDX_KENSHIN - 1;
+
+                // 毎ページ表示明細データ数
+                int pageDateCnt = 6;
+                // 出力データ数 初期化
+                int dateCnt = 0;
+                //
+                int currentPage = 0;
+                int pagePosition = 3333;
+                for (K040KenshinListItem k040Kenshin: k040KenshinList) {
+                	
+                	// データ数を累加
+                	dateCnt++;
+
+
+                	// 改ページの場合
+                    if (dateCnt > PAGE_SIZE_KENSHIN && dateCnt % PAGE_SIZE_KENSHIN == 1) {
+                    	
+    					// 現在のページ数
+    					currentPage = (dateCnt - 1) / PAGE_SIZE_KENSHIN + 1;
+                    	// 出力開始行を計算
+                    	rowIdx = START_ROW_IDX_KENSHIN + pagePosition * (currentPage - 1);
+                    	// 出力開始列を初期化
+                    	colIdx = START_COL_IDX_KENSHIN;
+                    	
+                    // 同一ページの場合
+                    } else {
+    					// 列のカウントアップ
+    					colIdx++;
+                    }
+
+                	// AAAA
+                    libWorkbook.setCellValue(sheet, rowIdx++, colIdx, k040Kenshin.bunyo);
+
+                	// BBBB
+                    libWorkbook.setCellValue(sheet, rowIdx++, colIdx, k040Kenshin.bunyo);
+
+
+                }
+                // TEST
+            	libWorkbook.setCellValue(sheet, 4, 11, "eeeeeeeeee");
+            	libWorkbook.setCellValue(sheet, 5, 11, "dddd");
+
+    	        copyRows(0,78,79,sheet);
+    	        copyRows(79,79+78,79+78+1,sheet);
+
+
+            } else {
+            	// 該当シートを削除します。
+            	workbook.removeName("");
+            }
+
+
+
+
+
+
+
+	        // Excelファイルをレスポンスに出力
+	        libWorkbook.outputExcel(ResponseUtil.getResponse(), workbook, dispFileName);
+
+
+
+
+		} catch (Exception e) {
+			// TODO 自動生成された catch ブロック
+			e.printStackTrace();
+		}
+
+    }
