@@ -1,9 +1,6 @@
-https://www.roncoo.com/article/detail/124661
-https://www.roncoo.com/course/view/e4189c9db6474745b5e578983cddd112
-https://blog.csdn.net/gwd1154978352/article/details/76087436
-https://blog.csdn.net/fhx007/article/details/7902040
-
-
+persol-zhan@nihon-protec.co.jp 
+http://172.16.30.71:10080/es-promis/sonpi.git
+http://172.16.30.71:10080/groups/es-promis
 テーブルの情報
 １．データ区分(DATA_KBN)の説明
 ・DATA_KBN=J(実績)
