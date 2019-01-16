@@ -1,6 +1,6 @@
-persol-zhan@nihon-protec.co.jp 
-http://172.16.30.71:10080/es-promis/sonpi.git
 http://172.16.30.71:10080/groups/es-promis
+http://172.16.30.71:10080/es-promis/sonpi.git persol-zhan@nihon-protec.co.jp 
+
 テーブルの情報
 １．データ区分(DATA_KBN)の説明
 ・DATA_KBN=J(実績)
