@@ -37,3 +37,7 @@ WHERE
 
   
  select * from proj_org_list where TO_CHAR(START_DATE,YYYYMMDD) = '20190601'
+
+https://o7planning.org/en/10295/importing-and-exporting-oracle-database
+EXPDP test/pass@orcl DIRECTORY=dp_dir DUMPFILE=dmp_table.dmp 
+　LOGFILE=exp.log TABLES=test.emp
