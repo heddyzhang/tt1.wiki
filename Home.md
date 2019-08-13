@@ -35,7 +35,11 @@ WHERE
   ADMI = '関口' 
   AND PROJ_CODE in (上記)
 
-  
+  MPのデータ取り込みに関する仕様について教えてください。
+プロジェクト管理組織を変更したい場合ですが、MP上の変更可能項目（リストから選択）に
+なっていますが、これを変えるだけで大丈夫でしょうか。
+そのOPPのステータス（PJ登録前、後、契約締結後）によって、どこまで変更をお願いする
+必要があるのかを確認させてください。 
  select * from proj_org_list where TO_CHAR(START_DATE,YYYYMMDD) = '20190601'
 
 https://o7planning.org/en/10295/importing-and-exporting-oracle-database
